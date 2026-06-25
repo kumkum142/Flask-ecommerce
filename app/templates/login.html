@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log In — Shopiq</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+<header class="navbar">
+  <div class="navbar__inner">
+    <a href="/" class="navbar__logo">Sho<span>piq</span></a>
+    <div class="navbar__actions" style="margin-left:auto;">
+      <span style="font-size:.88rem;color:var(--clr-text-2);">New here?</span>
+      <a href="/register" class="btn btn--primary btn--sm">Create account</a>
+    </div>
+  </div>
+</header>
+
+<main class="auth-page">
+  <div class="auth-card">
+
+    <div class="auth-card__logo">
+      <div class="auth-card__logo-text">Sho<span>piq</span></div>
+    </div>
+
+    <h1 class="auth-card__title">Welcome back</h1>
+    <p class="auth-card__sub">Log in to access your account, orders, and cart.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert--{{ 'error' if category == 'error' else 'success' }}">
+            <span>{{ '✕' if category == 'error' else '✓' }}</span>
+            <span>{{ message }}</span>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="/login" data-submit-label="Logging in…">
+
+      <div class="form-group">
+        <label class="form-label" for="email">Email Address</label>
+        <div class="input-icon-wrap">
+          <span class="icon">✉</span>
+          <input
+            class="form-input"
+            type="email"
+            id="email"
+            name="email"
+            placeholder="you@example.com"
+            required
+            autocomplete="email"
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <label class="form-label" for="password" style="margin:0;">Password</label>
+          <a href="#" style="font-size:.8rem;color:var(--clr-accent);font-weight:500;">Forgot password?</a>
+        </div>
+        <div class="password-wrap input-icon-wrap">
+          <span class="icon">🔑</span>
+          <input
+            class="form-input"
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Your password"
+            required
+            autocomplete="current-password"
+            style="padding-left:42px;padding-right:44px;"
+          />
+          <button type="button" class="password-toggle" aria-label="Show password">👁</button>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;">
+        <input type="checkbox" id="remember" name="remember">
+        <label for="remember" style="font-size:.85rem;color:var(--clr-text-2);">Keep me logged in</label>
+      </div>
+
+      <button type="submit" class="btn btn--primary btn--full btn--lg">
+        Log In
+      </button>
+    </form>
+
+    <div class="auth-divider">or</div>
+
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <a href="#" class="btn btn--outline btn--full" style="justify-content:center;gap:10px;">
+        <span>🔵</span> Continue with Google
+      </a>
+    </div>
+
+    <p class="auth-card__footer">
+      Don't have an account? <a href="/register">Sign up — it's free</a>
+    </p>
+  </div>
+</main>
+
+<div class="toast-container" id="toast-container"></div>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

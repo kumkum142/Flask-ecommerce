@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ product.name }} — Shopiq</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="navbar__inner">
+    <a href="/" class="navbar__logo">Sho<span>piq</span></a>
+    <nav class="navbar__nav">
+      <a href="/">Home</a>
+      <a href="/products">Products</a>
+      <a href="/profile">My Account</a>
+    </nav>
+    <div class="navbar__actions">
+      <a href="/login"    class="btn btn--outline btn--sm">Log in</a>
+      <a href="/register" class="btn btn--primary btn--sm">Sign up</a>
+      <a href="/cart" class="navbar__cart-btn">🛒 Cart<span class="cart-badge">0</span></a>
+    </div>
+    <button class="navbar__hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<nav class="navbar__mobile">
+  <a href="/">Home</a>
+  <a href="/products">Products</a>
+  <a href="/cart">Cart</a>
+  <a href="/profile">My Account</a>
+  <hr style="border:none;border-top:1px solid var(--clr-border);margin:8px 0">
+  <a href="/login">Log in</a>
+  <a href="/register">Sign up</a>
+</nav>
+
+<main class="page-main">
+  <div class="container">
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb" style="color:var(--clr-text-3);margin-bottom:28px;">
+      <a href="/" style="color:var(--clr-text-2);">Home</a>
+      <span class="breadcrumb-sep">›</span>
+      <a href="/products" style="color:var(--clr-text-2);">Products</a>
+      <span class="breadcrumb-sep">›</span>
+      <span>{{ product.name }}</span>
+    </div>
+
+    <!-- DETAIL LAYOUT -->
+    <div class="product-detail-layout">
+
+      <!-- Gallery -->
+      <div class="product-detail__gallery">
+        <div class="product-detail__main-img">
+          <span style="opacity:.25">🛍</span>
+        </div>
+        <!-- Thumbnail strip (placeholder) -->
+        <div style="display:flex;gap:10px;margin-top:12px;">
+          {% for _ in range(4) %}
+          <div style="
+            width:72px;height:72px;
+            border-radius:var(--radius-sm);
+            background:var(--clr-bg);
+            border:2px solid {% if loop.first %}var(--clr-primary){% else %}var(--clr-border){% endif %};
+            display:flex;align-items:center;justify-content:center;
+            font-size:1.2rem;opacity:.4;cursor:pointer;
+            transition:border-color .2s;
+          ">🛍</div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Info -->
+      <div class="product-detail__info">
+
+        <div>
+          <p style="font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--clr-accent);margin-bottom:6px;">
+            Premium Product
+          </p>
+          <h1 class="product-detail__name">{{ product.name }}</h1>
+        </div>
+
+        <!-- Price -->
+        <div class="product-detail__price-block">
+          <span class="product-detail__price">₹{{ "{:,.0f}".format(product.price) }}</span>
+          <span class="badge badge--success">In Stock</span>
+        </div>
+
+        <!-- Rating placeholder -->
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="color:#f0b429;font-size:1rem;">★★★★☆</span>
+          <span style="font-size:.82rem;color:var(--clr-text-3);">4.2 (128 reviews)</span>
+        </div>
+
+        <!-- Description -->
+        <div>
+          <h3 style="font-size:.88rem;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--clr-text-3);margin-bottom:8px;">Description</h3>
+          <p class="product-detail__desc">
+            {{ product.description or 'No description has been provided for this product yet. Check back soon or contact the seller for more details.' }}
+          </p>
+        </div>
+
+        <!-- Meta chips -->
+        <div class="product-detail__meta">
+          <div class="product-detail__meta-item" style="min-width:100px;">
+            <span class="product-detail__meta-label">Product ID</span>
+            <span class="product-detail__meta-val">#{{ product.id }}</span>
+          </div>
+          <div class="product-detail__meta-item" style="min-width:100px;">
+            <span class="product-detail__meta-label">Stock</span>
+            <span class="product-detail__meta-val">
+              {% if product.stock == 0 %}
+                <span style="color:var(--clr-danger);">Out of stock</span>
+              {% elif product.stock <= 5 %}
+                <span style="color:#c0670a;">{{ product.stock }} remaining</span>
+              {% else %}
+                {{ product.stock }} units
+              {% endif %}
+            </span>
+          </div>
+          <div class="product-detail__meta-item" style="min-width:100px;">
+            <span class="product-detail__meta-label">Delivery</span>
+            <span class="product-detail__meta-val">2–4 days</span>
+          </div>
+          <div class="product-detail__meta-item" style="min-width:100px;">
+            <span class="product-detail__meta-label">Returns</span>
+            <span class="product-detail__meta-val">30-day policy</span>
+          </div>
+        </div>
+
+        <!-- Quantity -->
+        <div>
+          <label style="font-size:.85rem;font-weight:600;color:var(--clr-text);margin-bottom:8px;display:block;">Quantity</label>
+          <div style="display:flex;align-items:center;gap:0;border:1.5px solid var(--clr-border);border-radius:var(--radius-sm);width:fit-content;overflow:hidden;">
+            <button id="qty-dec" onclick="changeQty(-1)"
+              style="padding:8px 16px;background:var(--clr-bg);border:none;font-size:1.1rem;cursor:pointer;font-weight:600;color:var(--clr-primary);">−</button>
+            <span id="qty-val" style="padding:8px 20px;font-weight:700;font-size:.95rem;color:var(--clr-primary);min-width:40px;text-align:center;">1</span>
+            <button id="qty-inc" onclick="changeQty(1)"
+              style="padding:8px 16px;background:var(--clr-bg);border:none;font-size:1.1rem;cursor:pointer;font-weight:600;color:var(--clr-primary);">+</button>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="product-detail__cta">
+          <form action="/add-to-cart/{{ product.id }}" method="POST" id="cart-form">
+            <input type="hidden" name="quantity" id="form-qty" value="1" />
+            <button type="submit" class="btn btn--accent btn--full btn--lg"
+              {% if product.stock == 0 %}disabled{% endif %}>
+              🛒 {{ 'Out of Stock' if product.stock == 0 else 'Add to Cart' }}
+            </button>
+          </form>
+          <a href="/cart" class="btn btn--outline btn--full btn--lg">
+            View Cart →
+          </a>
+        </div>
+
+        <!-- Trust badges -->
+        <div style="display:flex;gap:16px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--clr-border);">
+          <span style="font-size:.78rem;color:var(--clr-text-3);display:flex;align-items:center;gap:4px;">
+            🔒 Secure checkout
+          </span>
+          <span style="font-size:.78rem;color:var(--clr-text-3);display:flex;align-items:center;gap:4px;">
+            🚚 Fast delivery
+          </span>
+          <span style="font-size:.78rem;color:var(--clr-text-3);display:flex;align-items:center;gap:4px;">
+            ↩ Easy returns
+          </span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <h3>Shopiq</h3>
+        <p>Modern, fast, and trusted e-commerce for everyone.</p>
+      </div>
+      <div class="footer__col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="/products">All Products</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Account</h4>
+        <ul>
+          <li><a href="/profile">My Profile</a></li>
+          <li><a href="/cart">My Cart</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; 2025 Shopiq. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script src="{{ url_for('static', filename='js/product_detail.js') }}"></script>
+</body>
+</html>

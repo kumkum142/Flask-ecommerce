@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Product — Shopiq</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="navbar__inner">
+    <a href="/" class="navbar__logo">Sho<span>piq</span></a>
+    <nav class="navbar__nav">
+      <a href="/">Home</a>
+      <a href="/products">Products</a>
+      <a href="/profile">My Account</a>
+      <a href="/add-product" class="active">Sell</a>
+    </nav>
+    <div class="navbar__actions">
+      <a href="/logout" class="btn btn--outline btn--sm">Log out</a>
+      <a href="/cart" class="navbar__cart-btn">🛒 Cart<span class="cart-badge">0</span></a>
+    </div>
+    <button class="navbar__hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<nav class="navbar__mobile">
+  <a href="/">Home</a>
+  <a href="/products">Products</a>
+  <a href="/cart">Cart</a>
+  <a href="/profile">My Account</a>
+  <hr style="border:none;border-top:1px solid var(--clr-border);margin:8px 0">
+  <a href="/logout">Log out</a>
+</nav>
+
+<!-- PAGE BANNER -->
+<div class="page-banner">
+  <div class="page-banner__inner">
+    <div class="breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb-sep">›</span>
+      <a href="/profile">My Account</a>
+      <span class="breadcrumb-sep">›</span>
+      <span>Add Product</span>
+    </div>
+    <h1>List a New Product</h1>
+    <p>Fill in the details below to add your product to the store.</p>
+  </div>
+</div>
+
+<main class="page-main">
+  <div class="container">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert--{{ 'error' if category == 'error' else 'success' }}" style="margin-bottom:24px;">
+            <span>{{ '✕' if category == 'error' else '✓' }}</span>
+            <span>{{ message }}</span>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <div class="add-product-layout">
+
+      <!-- FORM CARD -->
+      <div>
+        <div class="form-card">
+          <h2>Product Details</h2>
+
+          <form method="POST" action="/add-product" data-submit-label="Adding product…">
+
+            <div class="form-group">
+              <label class="form-label" for="name">Product Name <span style="color:var(--clr-danger)">*</span></label>
+              <input
+                class="form-input"
+                type="text"
+                id="name"
+                name="name"
+                placeholder="e.g. Wireless Bluetooth Headphones"
+                required
+                maxlength="120"
+                oninput="updatePreview()"
+              />
+              <p class="form-hint">A clear, descriptive name helps buyers find your product.</p>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="price">Price (₹) <span style="color:var(--clr-danger)">*</span></label>
+                <div class="input-icon-wrap">
+                  <span class="icon" style="font-style:normal;font-weight:700;font-size:.9rem;">₹</span>
+                  <input
+                    class="form-input"
+                    type="number"
+                    id="price"
+                    name="price"
+                    placeholder="0"
+                    min="1"
+                    step="0.01"
+                    required
+                    oninput="updatePreview()"
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="stock">Stock Quantity <span style="color:var(--clr-danger)">*</span></label>
+                <input
+                  class="form-input"
+                  type="number"
+                  id="stock"
+                  name="stock"
+                  placeholder="e.g. 50"
+                  min="0"
+                  required
+                  oninput="updatePreview()"
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="description">Description</label>
+              <textarea
+                class="form-textarea"
+                id="description"
+                name="description"
+                placeholder="Describe your product — key features, material, dimensions…"
+                maxlength="1000"
+                oninput="updatePreview()"
+              ></textarea>
+              <p class="form-hint" id="desc-count">0 / 1000 characters</p>
+            </div>
+
+            <!-- Tips -->
+            <div style="background:var(--clr-bg);border:1px solid var(--clr-border);border-radius:var(--radius-sm);padding:16px;margin-bottom:24px;">
+              <p style="font-size:.82rem;font-weight:700;color:var(--clr-text-2);margin-bottom:8px;">
+                💡 Listing tips
+              </p>
+              <ul style="font-size:.8rem;color:var(--clr-text-3);line-height:1.8;padding-left:16px;list-style:disc;">
+                <li>Use clear, specific product names</li>
+                <li>Set a competitive, accurate price</li>
+                <li>Describe key features and dimensions</li>
+                <li>Keep stock count up-to-date</li>
+              </ul>
+            </div>
+
+            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+              <button type="submit" class="btn btn--accent btn--lg">
+                ✓ Publish Product
+              </button>
+              <a href="/products" class="btn btn--outline btn--lg">Cancel</a>
+            </div>
+
+          </form>
+        </div>
+      </div>
+
+      <!-- PREVIEW CARD -->
+      <div>
+        <div class="preview-card">
+          <h3>Live Preview</h3>
+          <div class="product-card" style="box-shadow:none;cursor:default;">
+            <div class="product-card__img">
+              <span class="product-card__img-placeholder">🛍</span>
+            </div>
+            <div class="product-card__body">
+              <p class="product-card__category">Product</p>
+              <h3 class="product-card__name" id="prev-name" style="color:var(--clr-text-3);">
+                Product name will appear here
+              </h3>
+              <p class="product-card__desc" id="prev-desc" style="color:var(--clr-text-3);">
+                Your description will appear here…
+              </p>
+              <p class="product-card__stock" id="prev-stock"></p>
+              <div class="product-card__footer">
+                <div class="product-card__price" id="prev-price" style="color:var(--clr-text-3);">₹—</div>
+                <span class="btn btn--accent btn--sm" style="pointer-events:none;opacity:.6;">Add to Cart</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Checklist -->
+        <div style="background:var(--clr-surface);border:1px solid var(--clr-border);border-radius:var(--radius);padding:20px;margin-top:16px;">
+          <h4 style="font-size:.85rem;font-weight:700;color:var(--clr-primary);margin-bottom:14px;">Checklist</h4>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div id="chk-name" class="chk-item" style="display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--clr-text-3);">
+              <span class="chk-icon">○</span> Product name
+            </div>
+            <div id="chk-price" class="chk-item" style="display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--clr-text-3);">
+              <span class="chk-icon">○</span> Price set
+            </div>
+            <div id="chk-stock" class="chk-item" style="display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--clr-text-3);">
+              <span class="chk-icon">○</span> Stock quantity
+            </div>
+            <div id="chk-desc" class="chk-item" style="display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--clr-text-3);">
+              <span class="chk-icon">○</span> Description
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <h3>Shopiq</h3>
+        <p>Modern, fast, and trusted e-commerce for everyone.</p>
+      </div>
+      <div class="footer__col">
+        <h4>Shop</h4>
+        <ul><li><a href="/products">All Products</a></li></ul>
+      </div>
+      <div class="footer__col">
+        <h4>Account</h4>
+        <ul>
+          <li><a href="/profile">My Profile</a></li>
+          <li><a href="/cart">My Cart</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Help</h4>
+        <ul><li><a href="#">Contact Us</a></li></ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; 2025 Shopiq. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script src="{{ url_for('static', filename='js/add_product.js') }}"></script>
+</body>
+</html>

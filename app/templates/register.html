@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — Shopiq</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+<!-- Minimal header -->
+<header class="navbar">
+  <div class="navbar__inner">
+    <a href="/" class="navbar__logo">Sho<span>piq</span></a>
+    <div class="navbar__actions" style="margin-left:auto;">
+      <span style="font-size:.88rem;color:var(--clr-text-2);">Already have an account?</span>
+      <a href="/login" class="btn btn--outline btn--sm">Log in</a>
+    </div>
+  </div>
+</header>
+
+<main class="auth-page">
+  <div class="auth-card">
+
+    <div class="auth-card__logo">
+      <div class="auth-card__logo-text">Sho<span>piq</span></div>
+    </div>
+
+    <h1 class="auth-card__title">Create your account</h1>
+    <p class="auth-card__sub">Join thousands of happy shoppers today.</p>
+
+    <!-- Flash messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert--{{ 'error' if category == 'error' else 'success' }}">
+            <span>{{ '✕' if category == 'error' else '✓' }}</span>
+            <span>{{ message }}</span>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="/register" data-submit-label="Creating account…">
+
+      <div class="form-group">
+        <label class="form-label" for="username">Full Name</label>
+        <div class="input-icon-wrap">
+          <span class="icon">👤</span>
+          <input
+            class="form-input"
+            type="text"
+            id="username"
+            name="username"
+            placeholder="e.g. Arjun Sharma"
+            required
+            autocomplete="name"
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="email">Email Address</label>
+        <div class="input-icon-wrap">
+          <span class="icon">✉</span>
+          <input
+            class="form-input"
+            type="email"
+            id="email"
+            name="email"
+            placeholder="you@example.com"
+            required
+            autocomplete="email"
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <div class="password-wrap input-icon-wrap">
+          <span class="icon">🔑</span>
+          <input
+            class="form-input"
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Minimum 8 characters"
+            required
+            autocomplete="new-password"
+            style="padding-left:42px;padding-right:44px;"
+          />
+          <button type="button" class="password-toggle" aria-label="Show password">👁</button>
+        </div>
+        <p class="form-hint">Use at least 8 characters with a mix of letters and numbers.</p>
+      </div>
+
+      <!-- Strength bar -->
+      <div id="strength-wrap" style="margin-bottom:20px;display:none;">
+        <div style="height:4px;background:var(--clr-border);border-radius:2px;overflow:hidden;">
+          <div id="strength-bar" style="height:100%;width:0;transition:all .3s ease;border-radius:2px;"></div>
+        </div>
+        <p id="strength-label" style="font-size:.75rem;margin-top:4px;color:var(--clr-text-3);"></p>
+      </div>
+
+      <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:20px;">
+        <input type="checkbox" id="agree" name="agree" required style="margin-top:3px;flex-shrink:0;">
+        <label for="agree" style="font-size:.85rem;color:var(--clr-text-2);line-height:1.5;">
+          I agree to the <a href="#" style="color:var(--clr-primary);font-weight:600;">Terms of Service</a>
+          and <a href="#" style="color:var(--clr-primary);font-weight:600;">Privacy Policy</a>.
+        </label>
+      </div>
+
+      <button type="submit" class="btn btn--primary btn--full btn--lg">
+        Create Account
+      </button>
+    </form>
+
+    <p class="auth-card__footer">
+      Already have an account? <a href="/login">Log in here</a>
+    </p>
+  </div>
+</main>
+
+<!-- Toast container -->
+<div class="toast-container" id="toast-container"></div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script src="{{ url_for('static', filename='js/register.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile — Shopiq</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="navbar__inner">
+    <a href="/" class="navbar__logo">Sho<span>piq</span></a>
+    <nav class="navbar__nav">
+      <a href="/">Home</a>
+      <a href="/products">Products</a>
+      <a href="/profile" class="active">My Account</a>
+    </nav>
+    <div class="navbar__actions">
+      <a href="/logout" class="btn btn--outline btn--sm">Log out</a>
+      <a href="/cart" class="navbar__cart-btn">🛒 Cart<span class="cart-badge">0</span></a>
+    </div>
+    <button class="navbar__hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<nav class="navbar__mobile">
+  <a href="/">Home</a>
+  <a href="/products">Products</a>
+  <a href="/cart">Cart</a>
+  <a href="/profile">My Account</a>
+  <hr style="border:none;border-top:1px solid var(--clr-border);margin:8px 0">
+  <a href="/logout">Log out</a>
+</nav>
+
+<!-- PAGE BANNER -->
+<div class="page-banner">
+  <div class="page-banner__inner">
+    <div class="breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb-sep">›</span>
+      <span>My Account</span>
+    </div>
+    <h1>My Account</h1>
+    <p>Manage your profile, orders, and preferences.</p>
+  </div>
+</div>
+
+<main class="page-main">
+  <div class="container">
+    <div class="profile-page">
+
+      <!-- Sidebar -->
+      <aside class="profile-sidebar">
+
+        <!-- Avatar -->
+        <div class="profile-avatar" id="profile-avatar">
+          {{ user.username[0].upper() if user.username else 'U' }}
+        </div>
+
+        <h2>{{ user.username }}</h2>
+        <p style="font-size:.82rem;color:var(--clr-text-3);margin-bottom:12px;">{{ user.email }}</p>
+
+        <span class="role-badge">
+          {% if user.role == 'admin' %}
+            👑 Admin
+          {% else %}
+            🛍 {{ user.role | capitalize }}
+          {% endif %}
+        </span>
+
+        <nav class="profile-nav">
+          <a href="#overview" class="active">
+            <span>📋</span> Overview
+          </a>
+          <a href="#orders">
+            <span>📦</span> My Orders
+          </a>
+          <a href="#settings">
+            <span>⚙️</span> Account Settings
+          </a>
+          {% if user.role == 'admin' %}
+          <a href="/add-product">
+            <span>➕</span> Add Product
+          </a>
+          {% endif %}
+          <a href="/logout" style="color:var(--clr-danger);">
+            <span>🚪</span> Log out
+          </a>
+        </nav>
+
+      </aside>
+
+      <!-- Main content -->
+      <div class="profile-main-content">
+
+        <!-- Overview card -->
+        <div class="profile-info-card" id="overview">
+          <h3>Personal Information</h3>
+
+          <div class="info-row">
+            <span class="info-row__label">Username</span>
+            <span class="info-row__value">{{ user.username }}</span>
+          </div>
+          <div class="info-row">
+            <span class="info-row__label">Email</span>
+            <span class="info-row__value">{{ user.email }}</span>
+          </div>
+          <div class="info-row">
+            <span class="info-row__label">Role</span>
+            <span class="info-row__value">
+              <span class="badge badge--{% if user.role == 'admin' %}primary{% else %}accent{% endif %}">
+                {{ user.role | capitalize }}
+              </span>
+            </span>
+          </div>
+          <div class="info-row">
+            <span class="info-row__label">Member Since</span>
+            <span class="info-row__value">June 2025</span>
+          </div>
+
+          <div style="margin-top:20px;">
+            <a href="#settings" class="btn btn--outline btn--sm">Edit Profile</a>
+          </div>
+        </div>
+
+        <!-- Stats row -->
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;" id="orders">
+          <div style="background:var(--clr-surface);border:1px solid var(--clr-border);border-radius:var(--radius);padding:20px;text-align:center;">
+            <div style="font-family:var(--font-display);font-size:2rem;font-weight:800;color:var(--clr-primary);">0</div>
+            <div style="font-size:.8rem;color:var(--clr-text-3);margin-top:4px;">Total Orders</div>
+          </div>
+          <div style="background:var(--clr-surface);border:1px solid var(--clr-border);border-radius:var(--radius);padding:20px;text-align:center;">
+            <div style="font-family:var(--font-display);font-size:2rem;font-weight:800;color:var(--clr-accent);">0</div>
+            <div style="font-size:.8rem;color:var(--clr-text-3);margin-top:4px;">Cart Items</div>
+          </div>
+          <div style="background:var(--clr-surface);border:1px solid var(--clr-border);border-radius:var(--radius);padding:20px;text-align:center;">
+            <div style="font-family:var(--font-display);font-size:2rem;font-weight:800;color:var(--clr-sage);">₹0</div>
+            <div style="font-size:.8rem;color:var(--clr-text-3);margin-top:4px;">Total Spent</div>
+          </div>
+        </div>
+
+        <!-- Orders placeholder -->
+        <div class="profile-info-card">
+          <h3>Recent Orders</h3>
+          <div class="empty-state" style="padding:40px 0;">
+            <div class="empty-state__icon">📦</div>
+            <h3 style="font-size:1rem;">No orders yet</h3>
+            <p>When you place an order, it will show up here.</p>
+            <a href="/products" class="btn btn--primary btn--sm">Start Shopping</a>
+          </div>
+        </div>
+
+        <!-- Settings placeholder -->
+        <div class="profile-info-card" id="settings">
+          <h3>Account Settings</h3>
+          <p style="font-size:.88rem;color:var(--clr-text-2);margin-bottom:20px;">
+            Update your personal information and password.
+          </p>
+          <div class="form-group">
+            <label class="form-label">Display Name</label>
+            <input class="form-input" type="text" value="{{ user.username }}" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input class="form-input" type="email" value="{{ user.email }}" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">New Password</label>
+            <input class="form-input" type="password" placeholder="Leave blank to keep current" />
+          </div>
+          <button class="btn btn--primary" onclick="showToast('Settings saved!','success')">
+            Save Changes
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <h3>Shopiq</h3>
+        <p>Modern, fast, and trusted e-commerce for everyone.</p>
+      </div>
+      <div class="footer__col">
+        <h4>Shop</h4>
+        <ul><li><a href="/products">All Products</a></li></ul>
+      </div>
+      <div class="footer__col">
+        <h4>Account</h4>
+        <ul>
+          <li><a href="/profile">My Profile</a></li>
+          <li><a href="/cart">My Cart</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Help</h4>
+        <ul><li><a href="#">Contact Us</a></li></ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; 2025 Shopiq. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script src="{{ url_for('static', filename='js/profile.js') }}"></script>
+</body>
+</html>

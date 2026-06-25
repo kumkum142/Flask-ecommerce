@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopiq — Premium E-Commerce</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+<!-- ====== NAVBAR ====== -->
+
+<!-- ====== NAVBAR ====== -->
+<header class="navbar">
+  <div class="navbar__inner">
+    <a href="/" class="navbar__logo">Sho<span>piq</span></a>
+
+    <nav class="navbar__nav" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/products">Products</a>
+      <a href="/profile">My Account</a>
+      <a href="/add-product">Sell</a>
+    </nav>
+
+    <div class="navbar__actions">
+      <a href="/login"  class="btn btn--outline btn--sm">Log in</a>
+      <a href="/register" class="btn btn--primary btn--sm">Sign up</a>
+      <a href="/cart" class="navbar__cart-btn">
+        🛒 Cart
+        <span class="cart-badge" id="cart-count">0</span>
+      </a>
+    </div>
+
+    <button class="navbar__hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile nav -->
+<nav class="navbar__mobile" aria-label="Mobile navigation">
+  <a href="/">Home</a>
+  <a href="/products">Products</a>
+  <a href="/cart">Cart</a>
+  <a href="/profile">My Account</a>
+  <a href="/add-product">Sell a Product</a>
+  <hr style="border:none;border-top:1px solid var(--clr-border);margin:8px 0">
+  <a href="/login">Log in</a>
+  <a href="/register">Create Account</a>
+</nav>
+
+<!-- ====== HERO ====== -->
+<section class="hero">
+  <div class="hero__inner">
+    <div class="hero__content">
+      <div class="hero__eyebrow">✦ New Arrivals This Week</div>
+      <h1 class="hero__title">
+        Shop <em>Smarter,</em><br>Live Better
+      </h1>
+      <p class="hero__desc">
+        Discover thousands of premium products curated just for you.
+        Fast delivery, easy returns, unbeatable prices.
+      </p>
+      <div class="hero__cta">
+        <a href="/products" class="btn btn--accent btn--lg">
+          Browse Products &rarr;
+        </a>
+        <a href="/register" class="btn btn--outline btn--lg" style="color:#fff;border-color:rgba(255,255,255,.4);">
+          Join Free
+        </a>
+      </div>
+    </div>
+
+    <div class="hero__illustration" aria-hidden="true">
+      <div class="hero__visual">
+        <div class="hero__visual-card">
+          <div class="hero__vc-icon">🎧</div>
+          <div>
+            <div class="hero__vc-name">Wireless Headphones</div>
+            <div class="hero__vc-price">₹2,499</div>
+          </div>
+        </div>
+        <div class="hero__visual-card">
+          <div class="hero__vc-icon">📱</div>
+          <div class="hero__vc-name">Smartphones</div>
+          <div class="hero__vc-price" style="font-size:.85rem;color:rgba(255,255,255,.7)">500+ items</div>
+        </div>
+        <div class="hero__visual-card">
+          <div class="hero__vc-icon">👟</div>
+          <div class="hero__vc-name">Footwear</div>
+          <div class="hero__vc-price" style="font-size:.85rem;color:rgba(255,255,255,.7)">New arrivals</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== STATS ====== -->
+<section class="stats-strip">
+  <div class="stats-strip__inner">
+    <div class="stat-item">
+      <div class="stat-item__num">10<span>K+</span></div>
+      <div class="stat-item__label">Products Listed</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-item__num">50<span>K+</span></div>
+      <div class="stat-item__label">Happy Customers</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-item__num">98<span>%</span></div>
+      <div class="stat-item__label">Satisfaction Rate</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-item__num">24<span>/7</span></div>
+      <div class="stat-item__label">Customer Support</div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FEATURED CATEGORIES ====== -->
+<section style="padding: 72px 24px; background: var(--clr-bg);">
+  <div style="max-width:1280px;margin:0 auto;">
+    <div class="text-center mb-md">
+      <p style="font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--clr-accent);margin-bottom:8px;">Explore by Category</p>
+      <h2 class="section-heading" style="margin-bottom:0">Top Collections</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;margin-top:36px;" id="categories-grid">
+      <!-- Categories rendered dynamically -->
+    </div>
+    <div class="text-center mt-lg">
+      <a href="/products" class="btn btn--primary btn--lg">View All Products</a>
+    </div>
+  </div>
+</section>
+
+<!-- ====== WHY SHOPIQ ====== -->
+<section class="features-section" style="background:var(--clr-surface);">
+  <div style="max-width:1280px;margin:0 auto;">
+    <div class="text-center mb-md">
+      <h2 class="section-heading" style="margin-bottom:0">Why Choose Shopiq?</h2>
+      <p class="section-sub">Everything you love about great shopping, all in one place.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-card__icon">🚀</div>
+        <h3>Lightning Fast Delivery</h3>
+        <p>Get your orders delivered to your doorstep within 24–48 hours across major cities.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card__icon">🔒</div>
+        <h3>100% Secure Payments</h3>
+        <p>Shop with confidence using our encrypted, PCI-compliant payment gateway.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card__icon">↩️</div>
+        <h3>Hassle-Free Returns</h3>
+        <p>Not satisfied? Return any product within 30 days, no questions asked.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CTA BANNER ====== -->
+<section style="padding:72px 24px;background:linear-gradient(135deg,#fdeee3,#fdf6f0);">
+  <div style="max-width:640px;margin:0 auto;text-align:center;">
+    <h2 class="section-heading">Ready to Start Shopping?</h2>
+    <p class="section-sub">Create your free account and enjoy exclusive deals, order tracking, and more.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+      <a href="/register" class="btn btn--accent btn--lg">Create Free Account</a>
+      <a href="/products"  class="btn btn--outline btn--lg">Browse as Guest</a>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <h3>Shopiq</h3>
+        <p>A modern e-commerce platform built for the best shopping experience — fast, secure, and simple.</p>
+      </div>
+      <div class="footer__col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="/products">All Products</a></li>
+          <li><a href="/products">New Arrivals</a></li>
+          <li><a href="/products">Best Sellers</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Account</h4>
+        <ul>
+          <li><a href="/profile">My Profile</a></li>
+          <li><a href="/cart">My Cart</a></li>
+          <li><a href="/login">Log In</a></li>
+          <li><a href="/register">Sign Up</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; 2025 Shopiq. All rights reserved.</span>
+      <span>Built with Flask &amp; ♥</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast container -->
+<div class="toast-container" id="toast-container"></div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script src="{{ url_for('static', filename='js/home.js') }}"></script>
+</body>
+</html>
+
+
+<!-- ====== HERO ====== -->
+<section class="hero">
+  <div class="hero__inner">
+    <div class="hero__content">
+      <div class="hero__eyebrow">✦ New Arrivals This Week</div>
+      <h1 class="hero__title">
+        Shop <em>Smarter,</em><br>Live Better
+      </h1>
+      <p class="hero__desc">
+        Discover thousands of premium products curated just for you.
+        Fast delivery, easy returns, unbeatable prices.
+      </p>
+      <div class="hero__cta">
+        <a href="/products" class="btn btn--accent btn--lg">
+          Browse Products &rarr;
+        </a>
+        <a href="/register" class="btn btn--outline btn--lg" style="color:#fff;border-color:rgba(255,255,255,.4);">
+          Join Free
+        </a>
+      </div>
+    </div>
+
+    <div class="hero__illustration" aria-hidden="true">
+      <div class="hero__visual">
+        <div class="hero__visual-card">
+          <div class="hero__vc-icon">🎧</div>
+          <div>
+            <div class="hero__vc-name">Wireless Headphones</div>
+            <div class="hero__vc-price">₹2,499</div>
+          </div>
+        </div>
+        <div class="hero__visual-card">
+          <div class="hero__vc-icon">📱</div>
+          <div class="hero__vc-name">Smartphones</div>
+          <div class="hero__vc-price" style="font-size:.85rem;color:rgba(255,255,255,.7)">500+ items</div>
+        </div>
+        <div class="hero__visual-card">
+          <div class="hero__vc-icon">👟</div>
+          <div class="hero__vc-name">Footwear</div>
+          <div class="hero__vc-price" style="font-size:.85rem;color:rgba(255,255,255,.7)">New arrivals</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== STATS ====== -->
+<section class="stats-strip">
+  <div class="stats-strip__inner">
+    <div class="stat-item">
+      <div class="stat-item__num">10<span>K+</span></div>
+      <div class="stat-item__label">Products Listed</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-item__num">50<span>K+</span></div>
+      <div class="stat-item__label">Happy Customers</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-item__num">98<span>%</span></div>
+      <div class="stat-item__label">Satisfaction Rate</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-item__num">24<span>/7</span></div>
+      <div class="stat-item__label">Customer Support</div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FEATURED CATEGORIES ====== -->
+<section style="padding: 72px 24px; background: var(--clr-bg);">
+  <div style="max-width:1280px;margin:0 auto;">
+    <div class="text-center mb-md">
+      <p style="font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--clr-accent);margin-bottom:8px;">Explore by Category</p>
+      <h2 class="section-heading" style="margin-bottom:0">Top Collections</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;margin-top:36px;" id="categories-grid">
+      <!-- Categories rendered dynamically -->
+    </div>
+    <div class="text-center mt-lg">
+      <a href="/products" class="btn btn--primary btn--lg">View All Products</a>
+    </div>
+  </div>
+</section>
+
+<!-- ====== WHY SHOPIQ ====== -->
+<section class="features-section" style="background:var(--clr-surface);">
+  <div style="max-width:1280px;margin:0 auto;">
+    <div class="text-center mb-md">
+      <h2 class="section-heading" style="margin-bottom:0">Why Choose Shopiq?</h2>
+      <p class="section-sub">Everything you love about great shopping, all in one place.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-card__icon">🚀</div>
+        <h3>Lightning Fast Delivery</h3>
+        <p>Get your orders delivered to your doorstep within 24–48 hours across major cities.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card__icon">🔒</div>
+        <h3>100% Secure Payments</h3>
+        <p>Shop with confidence using our encrypted, PCI-compliant payment gateway.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card__icon">↩️</div>
+        <h3>Hassle-Free Returns</h3>
+        <p>Not satisfied? Return any product within 30 days, no questions asked.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CTA BANNER ====== -->
+<section style="padding:72px 24px;background:linear-gradient(135deg,#fdeee3,#fdf6f0);">
+  <div style="max-width:640px;margin:0 auto;text-align:center;">
+    <h2 class="section-heading">Ready to Start Shopping?</h2>
+    <p class="section-sub">Create your free account and enjoy exclusive deals, order tracking, and more.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+      <a href="/register" class="btn btn--accent btn--lg">Create Free Account</a>
+      <a href="/products"  class="btn btn--outline btn--lg">Browse as Guest</a>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <h3>Shopiq</h3>
+        <p>A modern e-commerce platform built for the best shopping experience — fast, secure, and simple.</p>
+      </div>
+      <div class="footer__col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="/products">All Products</a></li>
+          <li><a href="/products">New Arrivals</a></li>
+          <li><a href="/products">Best Sellers</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Account</h4>
+        <ul>
+          <li><a href="/profile">My Profile</a></li>
+          <li><a href="/cart">My Cart</a></li>
+          <li><a href="/login">Log In</a></li>
+          <li><a href="/register">Sign Up</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; 2025 Shopiq. All rights reserved.</span>
+      <span>Built with Flask &amp; ♥</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast container -->
+<div class="toast-container" id="toast-container"></div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script src="{{ url_for('static', filename='js/home.js') }}"></script>
+</body>
+</html>
